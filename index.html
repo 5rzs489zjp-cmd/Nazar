@@ -1,45 +1,31 @@
 <!doctype html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909"><meta name="description" content="NAZAR — твой день под контролем">
 <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
-<title>NAZAR — твой день</title>
-</head>
-<body>
-<div class="app">
+<title>NAZAR — твой день</title></head>
+<body><div class="app">
 <header><div class="brand">NAZAR<span>.</span></div><button id="lang" class="ghost">RU ▾</button></header>
 <section class="welcome"><p class="eyebrow" id="dateLine"></p><h1 id="hello">Собери свой день.</h1><p class="muted" id="subhello">Маленькие действия. Большие результаты.</p></section>
 <section class="quote"><span>✦</span><p id="quote">Дисциплина сегодня — свобода завтра.</p></section>
 <nav class="tabs">
-<button class="tab active" data-page="today">Сегодня</button><button class="tab" data-page="activity">Активность</button><button class="tab" data-page="goals">Цели</button><button class="tab" data-page="focus">Фокус</button>
+<button class="tab active" data-page="today" id="tabToday">Сегодня</button><button class="tab" data-page="activity" id="tabActivity">Активность</button><button class="tab" data-page="goals" id="tabGoals">Цели</button><button class="tab" data-page="focus" id="tabFocus">Фокус</button><button class="tab" data-page="achievements" id="tabAchievements">Награды</button>
 </nav>
 <main>
 <section class="page active" id="today">
-<div class="section-head"><div><p class="eyebrow">ТВОЙ ПЛАН</p><h2>Задачи дня</h2></div><div class="counter" id="taskCount">0/0</div></div>
+<div class="level-card"><div><p class="eyebrow" id="levelCaption">ТВОЙ УРОВЕНЬ</p><strong id="levelName">Новичок</strong><p class="muted small" id="xpLine">0 XP · до следующего уровня 100 XP</p></div><div class="level-badge" id="levelNumber">1</div><div class="track"><i id="xpBar"></i></div></div>
+<div class="section-head"><div><p class="eyebrow" id="planLabel">ТВОЙ ПЛАН</p><h2 id="tasksTitle">Задачи дня</h2></div><div class="counter" id="taskCount">0/0</div></div>
 <form id="taskForm" class="addrow"><input id="taskInput" maxlength="90" placeholder="Что важно сделать?" required><button class="goldbtn" aria-label="Добавить">+</button></form>
-<div id="taskList" class="list"></div>
-<div class="empty" id="taskEmpty">Добавь первую задачу и начни двигаться.</div>
-<div class="progressbox"><div class="section-head"><h3>Прогресс дня</h3><b id="progressText">0%</b></div><div class="track"><i id="progressBar"></i></div></div>
+<div id="taskList" class="list"></div><div class="empty" id="taskEmpty">Добавь первую задачу и начни двигаться.</div>
+<div class="progressbox"><div class="section-head"><h3 id="progressTitle">Прогресс дня</h3><b id="progressText">0%</b></div><div class="track"><i id="progressBar"></i></div></div>
+<div class="daily-card"><p class="eyebrow" id="dailyLabel">ЗАДАНИЕ ДНЯ</p><h3 id="dailyTask">Выполни 3 задачи сегодня</h3><p class="muted small" id="dailyReward">Награда: +30 XP</p></div>
 </section>
-<section class="page" id="activity">
-<p class="eyebrow">ТВОЯ ДИНАМИКА</p><h2>Активность</h2>
-<div class="stats"><div class="stat"><strong id="statDone">0</strong><span>Выполнено</span></div><div class="stat"><strong id="statGoals">0</strong><span>Целей</span></div><div class="stat"><strong id="statRate">0%</strong><span>Сегодня</span></div></div>
-<h3>Последние 7 дней</h3><div class="week" id="week"></div>
-<p class="muted small">Статистика считается на этом устройстве и обновляется по мере выполнения задач.</p>
-</section>
-<section class="page" id="goals">
-<p class="eyebrow">БОЛЬШАЯ КАРТИНА</p><h2>Мои цели</h2>
-<form id="goalForm" class="addrow"><input id="goalInput" maxlength="90" placeholder="К чему хочешь прийти?" required><button class="goldbtn">+</button></form>
-<div id="goalList" class="list"></div><div class="empty" id="goalEmpty">Запиши цель, которая действительно важна.</div>
-</section>
-<section class="page" id="focus">
-<p class="eyebrow">ОДНО ДЕЛО ЗА РАЗ</p><h2>Режим фокуса</h2>
-<div class="timer-card"><div class="timer" id="timer">25:00</div><p class="muted" id="timerLabel">Время сосредоточиться</p>
-<div class="durations"><button data-min="25" class="duration selected">25 мин</button><button data-min="45" class="duration">45 мин</button><button data-min="60" class="duration">60 мин</button></div>
-<div class="timer-actions"><button id="startTimer" class="goldbtn wide">Начать</button><button id="resetTimer" class="ghost">Сбросить</button></div></div>
-</section>
-</main>
-<footer>NAZAR <span>·</span> ТВОЙ ДЕНЬ. ТВОЙ ВЫБОР.</footer>
-</div><script src="app.js"></script>
-</body></html>
+<section class="page" id="activity"><p class="eyebrow" id="activityEyebrow">ТВОЯ ДИНАМИКА</p><h2 id="activityTitle">Активность</h2>
+<div class="stats"><div class="stat"><strong id="statDone">0</strong><span id="doneLabel">Выполнено</span></div><div class="stat"><strong id="statGoals">0</strong><span id="goalsLabel">Целей</span></div><div class="stat"><strong id="statRate">0%</strong><span id="rateLabel">Сегодня</span></div></div>
+<div class="stats"><div class="stat"><strong id="streak">0</strong><span id="streakLabel">Дней подряд</span></div><div class="stat"><strong id="totalXp">0</strong><span>XP</span></div><div class="stat"><strong id="bestDay">0</strong><span id="bestLabel">Рекорд за день</span></div></div>
+<h3 id="weekTitle">Последние 7 дней</h3><div class="week" id="week"></div><p class="muted small" id="statsNote">История выполнений сохраняется на этом устройстве.</p></section>
+<section class="page" id="goals"><p class="eyebrow" id="goalsEyebrow">БОЛЬШАЯ КАРТИНА</p><h2 id="myGoalsTitle">Мои цели</h2><form id="goalForm" class="addrow"><input id="goalInput" maxlength="90" placeholder="К чему хочешь прийти?" required><button class="goldbtn">+</button></form><div id="goalList" class="list"></div><div class="empty" id="goalEmpty">Запиши цель, которая действительно важна.</div></section>
+<section class="page" id="focus"><p class="eyebrow" id="focusEyebrow">ОДНО ДЕЛО ЗА РАЗ</p><h2 id="focusTitle">Режим фокуса</h2><div class="timer-card"><div class="timer" id="timer">25:00</div><p class="muted" id="timerLabel">Время сосредоточиться</p><div class="durations"><button data-min="25" class="duration selected">25 мин</button><button data-min="45" class="duration">45 мин</button><button data-min="60" class="duration">60 мин</button></div><div class="timer-actions"><button id="startTimer" class="goldbtn wide">Начать</button><button id="resetTimer" class="ghost">Сбросить</button></div></div></section>
+<section class="page" id="achievements"><p class="eyebrow" id="achieveEyebrow">ТВОЙ ПУТЬ</p><h2 id="achieveTitle">Достижения</h2><div class="achievement-summary"><strong id="unlockedCount">0/5</strong><span id="unlockedLabel">открыто</span></div><div id="achievementList" class="achievement-list"></div></section>
+</main><footer>NAZAR <span>·</span> <span id="footerText">ТВОЙ ДЕНЬ. ТВОЙ ВЫБОР.</span></footer>
+</div><script src="app.js"></script></body></html>
